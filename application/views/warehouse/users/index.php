@@ -1,0 +1,14 @@
+<div class="card">
+    <div class="card-header"><h2>Daftar User</h2><a href="<?= site_url('warehouse/users/create'); ?>" class="btn btn-primary">Tambah User</a></div>
+    <form method="get" class="filter-form">
+        <label>Keyword<input type="text" name="q" value="<?= html_escape($filters['q'] ?? ''); ?>" placeholder="Nama / username / email"></label>
+        <label>Role<select name="role_id"><option value="">Semua role</option><?php foreach ($roles as $role): ?><option value="<?= $role['id']; ?>" <?= (string)($filters['role_id'] ?? '') === (string)$role['id'] ? 'selected' : ''; ?>><?= html_escape($role['role_name']); ?></option><?php endforeach; ?></select></label>
+        <label>Pihak<select name="company_side"><option value="">Semua pihak</option><option value="MANAGER" <?= ($filters['company_side'] ?? '') === 'MANAGER' ? 'selected' : ''; ?>>Pengelola</option><option value="OWNER" <?= ($filters['company_side'] ?? '') === 'OWNER' ? 'selected' : ''; ?>>Pemilik Barang</option></select></label>
+        <label>Status<select name="status"><option value="">Semua</option><option value="active" <?= ($filters['status'] ?? '') === 'active' ? 'selected' : ''; ?>>Active</option><option value="inactive" <?= ($filters['status'] ?? '') === 'inactive' ? 'selected' : ''; ?>>Inactive</option><option value="locked" <?= ($filters['status'] ?? '') === 'locked' ? 'selected' : ''; ?>>Locked</option></select></label>
+        <div class="form-actions"><button class="btn btn-primary">Filter</button><a class="btn" href="<?= site_url('warehouse/users'); ?>">Reset</a></div>
+    </form>
+    <div class="table-responsive mt-16"><table class="table compact"><thead><tr><th>Nama</th><th>Username</th><th>Email</th><th>Role</th><th>Pihak</th><th>Customer</th><th>Status</th><th>Last Login</th><th>Aksi</th></tr></thead><tbody>
+    <?php if (!$rows): ?><tr><td colspan="9" class="empty">Belum ada user.</td></tr><?php endif; ?>
+    <?php foreach ($rows as $row): ?><tr><td><strong><?= html_escape($row['full_name']); ?></strong><br><span class="muted"><?= html_escape($row['position_title'] ?: '-'); ?></span></td><td><?= html_escape($row['username']); ?></td><td><?= html_escape($row['email']); ?></td><td><?= html_escape($row['role_name']); ?></td><td><span class="badge"><?= $row['company_side'] === 'OWNER' ? 'Pemilik' : 'Pengelola'; ?></span></td><td><?= html_escape($row['customer_name'] ?: '-'); ?></td><td><span class="badge"><?= html_escape($row['status']); ?></span></td><td><?= html_escape($row['last_login_at'] ?: '-'); ?></td><td><div class="button-group"><a class="btn btn-sm" href="<?= site_url('warehouse/users/edit/' . $row['id']); ?>">Edit</a><form method="post" action="<?= site_url('warehouse/users/delete/' . $row['id']); ?>" onsubmit="return confirm('Hapus user ini?');"><button class="btn btn-danger btn-sm">Hapus</button></form></div></td></tr><?php endforeach; ?>
+    </tbody></table></div>
+</div>

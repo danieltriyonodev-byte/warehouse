@@ -1,0 +1,11 @@
+.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.filter-form-wide { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.muted-text { color: var(--muted); font-size: 12px; }
+.row-danger-soft td { background: #fff5f5; }
+.part5-metric-row .metric-card strong { font-size: 24px; }
+.badge-return { background: #dbeafe; color: #1e40af; }
+.badge-adjustment { background: #ede9fe; color: #5b21b6; }
+.badge-opname { background: #e0f2fe; color: #075985; }
+@media (max-width: 1100px) {
+    .grid-3, .filter-form-wide { grid-template-columns: 1fr; }
+}

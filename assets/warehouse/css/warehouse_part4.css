@@ -1,0 +1,9 @@
+/* Part 4 optional CSS. Copy into warehouse.css or include separately if needed. */
+.master-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.form-hint { color: #667085; font-size: 12px; margin-top: 4px; }
+.checkbox-row { display: flex; align-items: center; gap: 8px; font-weight: 400; }
+.checkbox-row input { width: auto; }
+.permission-group { margin-bottom: 16px; }
+.permission-group h3 { margin: 0 0 10px; font-size: 15px; }
+.permission-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 900px) { .permission-grid { grid-template-columns: 1fr; } }

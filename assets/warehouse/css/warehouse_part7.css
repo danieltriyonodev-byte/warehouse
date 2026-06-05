@@ -1,0 +1,4 @@
+.alert { padding: 12px 14px; border-radius: 8px; margin: 12px 0; }
+.alert-warning { background:#fff7ed; border:1px solid #fed7aa; color:#9a3412; }
+.alert-danger { background:#fef2f2; border:1px solid #fecaca; color:#991b1b; }
+.btn-danger { background:#dc2626; color:#fff; border-color:#dc2626; }
